@@ -19,6 +19,7 @@ public class DragableBehavior : MonoBehaviour
     private SpringJoint joint;
     private Vector3 anchorLocal;
     private Vector3 holdPosition;
+    private float dragHeight;
     private bool isDragging;
 
     private float originalMass;
@@ -49,6 +50,7 @@ public class DragableBehavior : MonoBehaviour
         playerHoldPoint = point;
         anchorLocal = transform.InverseTransformPoint(anchorWorld);
         holdPosition = anchorWorld;
+        dragHeight = anchorWorld.y;
 
         originalMass = body.mass;
         originalLinearDamping = GrabPhysics.GetLinearDamping(body);
@@ -69,7 +71,11 @@ public class DragableBehavior : MonoBehaviour
     public void Drag()
     {
         if (!isDragging) return;
+
         holdPosition = playerHoldPoint.Position;
+
+        // Keep the pull at the height the object was grabbed, so it stays on the floor.
+        if (data.ConstrainDragToFloor) holdPosition.y = dragHeight;
     }
 
     public void EndDrag()
@@ -93,7 +99,7 @@ public class DragableBehavior : MonoBehaviour
         }
     }
 
-    /// <summary>Multiplier the goose should apply to its move speed while dragging this object.</summary>
+    /// <summary>Multiplier the player should apply to its move speed while dragging this object.</summary>
     public float GetDragSpeed()
     {
         if (data == null) return 1f;
