@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fa770fd5b73ecd48a24d916d0d0ed5a, type: 3}
+  m_Name: Coolbox
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableData
+  mode: 1
+  weight: 4.5
+  applyWeightAsMass: 1
+  dragSpring: 60
+  dragDampingRatio: 0.8
+  dragSlack: 0
+  maxDragStretch: 1.5
+  maxDragSpeed: 4
+  constrainDragToFloor: 1
+  lockTilt: 1
+  dragLinearDamping: 1.5
+  dragAngularDamping: 3
+  stopOnRelease: 1
+  dragReturnSpeed: 0.5
+  weightSlowsReturn: 1
+  dragLeash: 2
+  dragSpeedMultiplier: 0.6
+  pickupReturnSpeed: 2
+  pickupLeash: 1.5
+  carryHeight: 0.6
+  liftDuration: 0.35
+  pickupSpring: 300
+  pickupDampingRatio: 0.5
+  pickupSlack: 0
+  maxPickupStretch: 1
+  carryLinearDamping: 0.2
+  swingAngularDamping: 0.5
+  useGravityWhileCarried: 1
+  disableCollidersWhileCarried: 0
+  keepGrabbedRotation: 0
+  rotationStiffness: 6
+  rotationDamping: 2
