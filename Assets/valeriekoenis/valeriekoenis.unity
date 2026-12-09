@@ -1422,7 +1422,7 @@ MonoBehaviour:
   focusOffset: {x: 0, y: 0.6, z: 0}
   pitch: 50
   yaw: 35
-  startDistance: 12
+  startDistance: 5
   minDistance: 5
   maxDistance: 22
   scrollZoomSpeed: 2
@@ -1563,7 +1563,7 @@ Transform:
   m_GameObject: {fileID: 829370384}
   serializedVersion: 2
   m_LocalRotation: {x: 0.4241026, y: -0, z: -0, w: 0.90561414}
-  m_LocalPosition: {x: -1.64, y: 9.62, z: -8.73}
+  m_LocalPosition: {x: -1.64, y: 5.06, z: -4.93}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
