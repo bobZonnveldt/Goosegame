@@ -7175,7 +7175,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseInteractor
   viewCamera: {fileID: 761758934}
-  playerHoldPoint: {fileID: 0}
+  playerHoldPoint: {fileID: 1134079374}
   interactKey: 323
   maxPickDistance: 100
   interactableLayers:
