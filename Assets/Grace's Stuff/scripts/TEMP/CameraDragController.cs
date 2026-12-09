@@ -21,6 +21,8 @@ public class CameraDragController : MonoBehaviour
         // --- Middle mouse drag movement ---
         if (Input.GetMouseButtonDown(2) && cameraTransform != null)
         {
+            Debug.Log("Middle Mouse has been clicked");
+
             dragPlane = new Plane(cameraTransform.forward, cameraTransform.position + cameraTransform.forward * 10f);
             dragOrigin = GetMousePointOnPlane(dragPlane);
         }
@@ -42,6 +44,8 @@ public class CameraDragController : MonoBehaviour
         float scroll = Input.GetAxis("Mouse ScrollWheel");
         if (scroll != 0f && cameraTransform != null)
         {
+            Debug.Log("scroolllll");
+
             Vector3 zoomVector = cameraTransform.forward * scroll * zoomSpeed;
             Vector3 newPosition = transform.position + zoomVector;
             float newY = Mathf.Clamp(newPosition.y, minHeight, maxHeight);
@@ -71,10 +75,26 @@ public class CameraDragController : MonoBehaviour
         {
             Vector3 inputDirection = Vector3.zero;
 
-            if (Input.GetKey(KeyCode.W)) inputDirection += cameraTransform.forward;
-            if (Input.GetKey(KeyCode.S)) inputDirection -= cameraTransform.forward;
-            if (Input.GetKey(KeyCode.A)) inputDirection -= cameraTransform.right;
-            if (Input.GetKey(KeyCode.D)) inputDirection += cameraTransform.right;
+            if (Input.GetKey(KeyCode.W))
+            { 
+                Debug.Log("W pressed");
+                inputDirection += cameraTransform.forward;
+            }
+            if (Input.GetKey(KeyCode.S))
+            { 
+                Debug.Log("S pressed");
+                inputDirection -= cameraTransform.forward;
+            }
+            if (Input.GetKey(KeyCode.A))
+            { 
+                Debug.Log("A pressed");
+                inputDirection -= cameraTransform.right;
+            }
+            if (Input.GetKey(KeyCode.D))
+            { 
+                Debug.Log("D pressed");
+                inputDirection += cameraTransform.right;
+            }
             if (Input.GetKey(KeyCode.E)) inputDirection += cameraTransform.up;
             if (Input.GetKey(KeyCode.Q)) inputDirection -= cameraTransform.up;
 

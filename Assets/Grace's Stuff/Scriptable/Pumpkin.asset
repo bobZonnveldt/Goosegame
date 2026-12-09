@@ -28,12 +28,12 @@ MonoBehaviour:
   dragSpeedMultiplier: 0.6
   carryHeight: 0.6
   liftDuration: 0.35
-  pickupSpring: 500
-  pickupDampingRatio: 0.5
+  pickupSpring: 210
+  pickupDampingRatio: 0.8
   pickupSlack: 0
   maxPickupStretch: 1
   carryLinearDamping: 0.2
-  swingAngularDamping: 0.5
+  swingAngularDamping: 0.9
   useGravityWhileCarried: 1
   disableCollidersWhileCarried: 0
   keepGrabbedRotation: 0

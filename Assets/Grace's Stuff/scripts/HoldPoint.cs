@@ -13,6 +13,7 @@ using UnityEngine;
 /// </summary>
 public class HoldPoint : MonoBehaviour
 {
+    
     [Header("Gizmo")]
     [Tooltip("Size of the sphere drawn in the Scene view.")]
     [Min(0.01f)]
@@ -22,6 +23,11 @@ public class HoldPoint : MonoBehaviour
     [SerializeField] private Color gizmoColor = Color.yellow;
 
     public Vector3 WorldPosition => transform.position;
+
+    void Awake()
+    {
+        Debug.Log("Holdpointishere");
+    }
 
     private void OnDrawGizmos()
     {
