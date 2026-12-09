@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: Pumpkin
   m_EditorClassIdentifier: Assembly-CSharp::InteractableData
   mode: 2
-  useClickPointIfNoHoldPoint: 1
   weight: 1
   applyWeightAsMass: 1
   dragSpring: 60
@@ -21,21 +20,27 @@ MonoBehaviour:
   dragSlack: 0
   maxDragStretch: 1.5
   maxDragSpeed: 4
+  constrainDragToFloor: 1
   lockTilt: 1
   dragLinearDamping: 1.5
   dragAngularDamping: 3
   stopOnRelease: 0
+  dragReturnSpeed: 0.5
+  weightSlowsReturn: 1
+  dragLeash: 2
   dragSpeedMultiplier: 0.6
-  carryHeight: 0.6
+  pickupReturnSpeed: 2
+  pickupLeash: 0.2
+  carryHeight: 0.2
   liftDuration: 0.35
-  pickupSpring: 500
-  pickupDampingRatio: 0.5
+  pickupSpring: 20
+  pickupDampingRatio: 1.4
   pickupSlack: 0
   maxPickupStretch: 1
   carryLinearDamping: 0.2
-  swingAngularDamping: 0.5
+  swingAngularDamping: 0.9
   useGravityWhileCarried: 1
-  disableCollidersWhileCarried: 0
+  disableCollidersWhileCarried: 1
   keepGrabbedRotation: 0
   rotationStiffness: 20
   rotationDamping: 2

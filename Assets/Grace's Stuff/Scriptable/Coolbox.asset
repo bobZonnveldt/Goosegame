@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: Coolbox
   m_EditorClassIdentifier: Assembly-CSharp::InteractableData
   mode: 1
-  useClickPointIfNoHoldPoint: 1
   weight: 4.5
   applyWeightAsMass: 1
   dragSpring: 60
@@ -21,11 +20,17 @@ MonoBehaviour:
   dragSlack: 0
   maxDragStretch: 1.5
   maxDragSpeed: 4
+  constrainDragToFloor: 1
   lockTilt: 1
   dragLinearDamping: 1.5
   dragAngularDamping: 3
   stopOnRelease: 1
+  dragReturnSpeed: 0.5
+  weightSlowsReturn: 1
+  dragLeash: 2
   dragSpeedMultiplier: 0.6
+  pickupReturnSpeed: 2
+  pickupLeash: 1.5
   carryHeight: 0.6
   liftDuration: 0.35
   pickupSpring: 300

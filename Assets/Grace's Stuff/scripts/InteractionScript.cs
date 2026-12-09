@@ -11,7 +11,7 @@ using UnityEngine;
 ///    INTERACTABLE > InteractableBehavior, DRAGABLE > DragableBehavior, PICKUPABLE > PickupableBehavior.
 /// 4. For DRAGABLE / PICKUPABLE add a child with a HoldPoint at the spot it is grabbed from.
 /// 5. Optional: turn on Trigger On Grab and assign a Grab Target to make something happen when it is grabbed.
-/// 6. MouseInteractor or GooseInteractor finds this component and drives Begin/Update/EndInteraction.
+/// 6. PlayerGrabber finds this component through its HoldPoints and drives Begin/Update/EndInteraction.
 /// </summary>
 public class InteractionScript : MonoBehaviour
 {
@@ -32,22 +32,16 @@ public class InteractionScript : MonoBehaviour
     private InteractableBehavior interactable;
     private DragableBehavior dragable;
     private PickupableBehavior pickupable;
-    private HoldPoint[] holdPoints;
     private PlayerHoldPoint activePlayerHoldPoint;
 
     public bool IsActive { get; private set; }
-    public bool IsHovered { get; private set; }
-
-    /// <summary>The HoldPoint being used right now. Null when idle or when the click point is used.</summary>
-    public HoldPoint ActiveHoldPoint { get; private set; }
-
     public InteractionMode Mode => data != null ? data.Mode : InteractionMode.INTERACTABLE;
+
+    /// <summary>True if the player may start dragging or carrying this object right now.</summary>
+    public bool CanBeGrabbed => isActiveAndEnabled && !IsActive && data != null && data.Mode != InteractionMode.INTERACTABLE;
 
     public event System.Action<InteractionScript> OnInteractionStarted;
     public event System.Action<InteractionScript> OnInteractionEnded;
-
-    /// <summary>Fired when the mouse starts or stops hovering this object.</summary>
-    public event System.Action<bool> OnHoverChanged;
 
     private void Awake()
     {
@@ -57,8 +51,6 @@ public class InteractionScript : MonoBehaviour
             enabled = false;
             return;
         }
-
-        holdPoints = GetComponentsInChildren<HoldPoint>();
 
         switch (data.Mode)
         {
@@ -83,21 +75,12 @@ public class InteractionScript : MonoBehaviour
         EndInteraction();
     }
 
-    /// <summary>Lets the interactor tell the object it is being hovered, so HoldPointHighlight can react.</summary>
-    public void SetHovered(bool value)
-    {
-        if (IsHovered == value) return;
-
-        IsHovered = value;
-        OnHoverChanged?.Invoke(value);
-    }
-
     /// <summary>
-    /// Starts the interaction. grabWorldPoint is where the object was clicked or touched; the nearest
-    /// HoldPoint to it is used. Returns true if it needs the input to stay held (drag/pickup),
-    /// false if it finished instantly (interactable) or could not start.
+    /// Starts the interaction at the given HoldPoint, which the player's hold point has just reached.
+    /// Returns true if it needs the input to stay held (drag/pickup), false if it finished instantly
+    /// (interactable) or could not start.
     /// </summary>
-    public bool BeginInteraction(PlayerHoldPoint playerHoldPoint, Vector3 grabWorldPoint)
+    public bool BeginInteraction(PlayerHoldPoint playerHoldPoint, HoldPoint grabbedPoint)
     {
         if (!isActiveAndEnabled || IsActive) return false;
 
@@ -108,17 +91,16 @@ public class InteractionScript : MonoBehaviour
             return false;
         }
 
-        if (playerHoldPoint == null)
+        if (playerHoldPoint == null || grabbedPoint == null)
         {
-            Debug.LogWarning("[InteractionScript] Drag/pickup needs a PlayerHoldPoint.", this);
+            Debug.LogWarning("[InteractionScript] Drag/pickup needs a PlayerHoldPoint and a HoldPoint.", this);
             return false;
         }
 
-        if (!TryResolveAnchor(grabWorldPoint, out HoldPoint chosenHoldPoint, out Vector3 anchorWorld)) return false;
         if (!playerHoldPoint.TryClaim(this)) return false;
 
         activePlayerHoldPoint = playerHoldPoint;
-        ActiveHoldPoint = chosenHoldPoint;
+        Vector3 anchorWorld = grabbedPoint.WorldPosition;
 
         if (data.Mode == InteractionMode.DRAGABLE) dragable.BeginDrag(playerHoldPoint, anchorWorld);
         else pickupable.BeginPickup(playerHoldPoint, anchorWorld);
@@ -149,54 +131,42 @@ public class InteractionScript : MonoBehaviour
 
         activePlayerHoldPoint.Release(this);
         activePlayerHoldPoint = null;
-        ActiveHoldPoint = null;
         IsActive = false;
 
         if (triggerTargetOnRelease) ActivateGrabTarget();
         OnInteractionEnded?.Invoke(this);
     }
 
-    /// <summary>World position of the spot the object is currently held by. Falls back to the object's position when idle.</summary>
-    public Vector3 GetGrabAnchorWorld()
+    /// <summary>
+    /// Speed (m/s) the player's hold point should drift back to its origin while holding this object.
+    /// Dragging is slow, and slower still for heavy objects if Weight Slows Return is on.
+    /// </summary>
+    public float GetHoldReturnSpeed()
     {
-        if (IsActive && data.Mode == InteractionMode.DRAGABLE) return dragable.AnchorWorld;
-        if (IsActive && data.Mode == InteractionMode.PICKUPABLE) return pickupable.AnchorWorld;
-        return transform.position;
+        if (data.Mode == InteractionMode.DRAGABLE)
+        {
+            float speed = data.DragReturnSpeed;
+            if (data.WeightSlowsReturn) speed /= Mathf.Max(1f, data.Weight);
+            return speed;
+        }
+
+        if (data.Mode == InteractionMode.PICKUPABLE) return data.PickupReturnSpeed;
+        return 0f;
     }
 
-    /// <summary>Move speed multiplier the goose should use right now (1 when nothing slows it).</summary>
+    /// <summary>Furthest the player's hold point may be from its origin while holding this object (0 = unlimited).</summary>
+    public float GetHoldLeash()
+    {
+        if (data.Mode == InteractionMode.DRAGABLE) return data.DragLeash;
+        if (data.Mode == InteractionMode.PICKUPABLE) return data.PickupLeash;
+        return 0f;
+    }
+
+    /// <summary>Move speed multiplier the player should use right now (1 when nothing slows it).</summary>
     public float GetMoveSpeedMultiplier()
     {
         if (IsActive && data.Mode == InteractionMode.DRAGABLE) return dragable.GetDragSpeed();
         return 1f;
-    }
-
-    /// <summary>Picks the HoldPoint nearest to the click. Falls back to the click point if allowed.</summary>
-    private bool TryResolveAnchor(Vector3 grabWorldPoint, out HoldPoint chosen, out Vector3 anchorWorld)
-    {
-        chosen = null;
-        anchorWorld = grabWorldPoint;
-        float nearestDistance = float.MaxValue;
-
-        foreach (HoldPoint candidate in holdPoints)
-        {
-            float distance = (candidate.WorldPosition - grabWorldPoint).sqrMagnitude;
-            if (distance >= nearestDistance) continue;
-
-            chosen = candidate;
-            nearestDistance = distance;
-        }
-
-        if (chosen != null)
-        {
-            anchorWorld = chosen.WorldPosition;
-            return true;
-        }
-
-        if (data.UseClickPointIfNoHoldPoint) return true;
-
-        Debug.LogWarning("[InteractionScript] No HoldPoint found on this object and Use Click Point If No Hold Point is off.", this);
-        return false;
     }
 
     private void ActivateGrabTarget()
