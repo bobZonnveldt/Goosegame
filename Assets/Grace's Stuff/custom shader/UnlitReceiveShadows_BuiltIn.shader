@@ -4,11 +4,6 @@
 /// Looks like the Unlit/Texture shader (texture * color, no lighting), but
 /// darkens where the main directional light's shadows fall on the surface.
 ///
-/// SETUP:
-/// 1. Create a material using Custom/Unlit Receive Shadows (Built-in).
-/// 2. The Directional Light needs Shadow Type = Soft/Hard Shadows.
-/// 3. Project Settings > Quality > Shadows must not be "Disable Shadows".
-///
 /// NOTE: Fallback "VertexLit" supplies the ShadowCaster pass, so objects using
 /// this shader cast shadows too.
 /// </summary>
