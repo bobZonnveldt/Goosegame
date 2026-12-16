@@ -2066,8 +2066,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GooseCamera
   target: {fileID: 1068073636}
   focusOffset: {x: 0, y: 0.6, z: 0}
-  pitch: 50
-  yaw: 35
+  pitch: 39.4
+  yaw: 62
   startDistance: 5
   minDistance: 5
   maxDistance: 22
@@ -2182,7 +2182,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 18.5
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -2209,7 +2209,7 @@ Transform:
   m_GameObject: {fileID: 829370384}
   serializedVersion: 2
   m_LocalRotation: {x: 0.4241026, y: -0, z: -0, w: 0.90561414}
-  m_LocalPosition: {x: -1.64, y: 5.06, z: -4.93}
+  m_LocalPosition: {x: -1.64, y: 7.83, z: -7.24}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3400,8 +3400,8 @@ Transform:
   m_GameObject: {fileID: 1068073635}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.21061374, z: -0, w: 0.9775694}
-  m_LocalPosition: {x: -8.05, y: 0.417, z: -0.47}
-  m_LocalScale: {x: 0.375848, y: 0.375848, z: 0.375848}
+  m_LocalPosition: {x: -8.0572, y: 0.313, z: -0.45333}
+  m_LocalScale: {x: 0.31206283, y: 0.31206283, z: 0.31206283}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2009482329}
